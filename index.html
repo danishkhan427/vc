@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>My Valentine 💖</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #ff758c, #ff7eb3);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Segoe UI', sans-serif;
+    overflow: hidden;
+    position: relative;
+}
+
+/* BACKGROUND TEXT */
+.bg-text {
+    position: fixed;
+    font-size: 250px;
+    font-weight: bold;
+    color: rgba(255, 255, 255, 0.25);
+    text-transform: uppercase;
+    letter-spacing: 15px;
+    z-index: 0;
+    animation: floatText 6s ease-in-out infinite alternate;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    top: 0;
+    left: 0;
+    word-wrap: break-word;
+    pointer-events: none;
+    line-height: 1.2;
+}
+
+@keyframes floatText {
+    from { transform: translateY(-20px); }
+    to { transform: translateY(20px); }
+}
+
+.card {
+    background: #fff;
+    padding: 25px;
+    border-radius: 25px;
+    text-align: center;
+    width: 330px;
+    box-shadow: 0 20px 45px rgba(0,0,0,0.3);
+    animation: pop 0.8s ease;
+    position: relative;
+    z-index: 1;
+}
+
+@keyframes pop {
+    from { transform: scale(0.7); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+.photo {
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 4px solid #ff4d6d;
+    box-shadow: 0 0 20px rgba(255,77,109,0.8);
+    margin-bottom: 15px;
+}
+
+h2 {
+    color: #ff2f6d;
+}
+
+.buttons {
+    position: relative;
+    height: 100px;
+    margin-top: 20px;
+}
+
+button {
+    padding: 12px 22px;
+    border-radius: 25px;
+    border: none;
+    font-size: 16px;
+    cursor: pointer;
+    position: absolute;
+    transition: all 0.3s ease;
+}
+
+#yesBtn {
+    background: #ff2f6d;
+    color: white;
+    left: 30px;
+}
+
+#noBtn {
+    background: #ddd;
+    color: #333;
+    right: 30px;
+}
+
+.message {
+    font-size: 20px;
+    color: #ff0066;
+    margin-top: 25px;
+}
+
+/* floating hearts */
+.heart {
+    position: fixed;
+    bottom: -10px;
+    font-size: 20px;
+    animation: float 5s linear infinite;
+}
+
+@keyframes float {
+    to {
+        transform: translateY(-100vh);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- BACKGROUND TEXT -->
+<div class="bg-text">Bririi Jan Lifngiiiii</div>
+
+<audio id="music" loop>
+    <source src="https://cdn.pixabay.com/audio/2022/03/15/audio_1d4e4a3c1c.mp3" type="audio/mpeg">
+</audio>
+
+<div class="card" id="card">
+
+    <!-- YOUR PHOTO -->
+    <img src="myphoto.jpg.jpg" class="photo" alt="My Photo">
+
+    <h2>Would you like to be my Valentine? 💕</h2>
+    <p>You are my love <b>Meri lifngi</b> 🥰</p>
+
+    <div class="buttons">
+        <button id="yesBtn" onclick="sayYes()">Yes ❤️</button>
+        <button id="noBtn" onclick="moveNo()">No 😏</button>
+    </div>
+
+    <div class="message" id="message"></div>
+</div>
+
+<script>
+const music = document.getElementById("music");
+
+function moveNo() {
+    music.play();
+    const noBtn = document.getElementById("noBtn");
+    const card = document.getElementById("card");
+
+    const maxX = card.clientWidth - noBtn.clientWidth;
+    const maxY = card.clientHeight - noBtn.clientHeight;
+
+    noBtn.style.left = Math.random() * maxX + "px";
+    noBtn.style.top = Math.random() * maxY + "px";
+}
+
+function sayYes() {
+    music.play();
+    document.getElementById("message").innerHTML =
+        "Thanks my love 💖<br>chummi kr do 😘😘😘😘😘😘";
+    createHearts();
+}
+
+function createHearts() {
+    for (let i = 0; i < 30; i++) {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "❤️";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = (Math.random() * 3 + 2) + "s";
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 5000);
+    }
+}
+</script>
+
+</body>
+</html>
